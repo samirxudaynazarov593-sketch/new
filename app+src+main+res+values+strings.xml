@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">VoicePilot</string>
+    <string name="accessibility_service_label">VoicePilot Ovozli Boshqaruv</string>
+    <string name="accessibility_service_description">Ilovalarni, tugmalarni, aylantirishni va ekran elementlarini ovoz orqali boshqarish uchun kerak.</string>
+
+    <string name="nav_cockpit">Asosiy</string>
+    <string name="nav_commands">Buyruqlar</string>
+    <string name="nav_settings">Sozlamalar</string>
+
+    <string name="status_mic_ready">Mikrofon tayyor</string>
+    <string name="status_mic_needed">Mikrofon ruxsati kerak</string>
+    <string name="status_accessibility_active">Voice Access faol</string>
+    <string name="status_accessibility_off">Voice Access o‘chiq</string>
+    <string name="status_ai_ready">Gemini AI ulangan</string>
+
+    <string name="mic_tap_to_speak">Gapirish uchun bosing</string>
+    <string name="mic_listening">Tinglanmoqda…</string>
+    <string name="mic_thinking">Gemini AI o‘ylamoqda…</string>
+    <string name="mic_grant_prompt">Mikrofonga ruxsat bering</string>
+
+    <string name="mode_auto">Avto (Buyruq + AI)</string>
+    <string name="mode_ai_only">Faqat Gemini AI</string>
+    <string name="chip_tts_on">Ovozli javob</string>
+    <string name="chip_numbers_overlay">Ekran raqamlari</string>
+    <string name="chip_continuous">Uzluksiz tinglash</string>
+
+    <string name="input_hint">Buyruq yoki savol yozing (masalan: Telegramni och)…</string>
+    <string name="send_command_cd">Buyruqni yuborish</string>
+    <string name="mic_button_cd">Ovozli buyruq berish</string>
+    <string name="stop_listening_cd">Tinglashni to‘xtatish</string>
+
+    <string name="empty_feed_title">Ovozli boshqaruvga tayyor</string>
+    <string name="empty_feed_subtitle">«Telegramni och», «Pastga aylantir», «3 ni bos» kabi buyruqlar bering yoki Gemini AI ga istalgan savol bering.</string>
+
+    <string name="commands_apps_title">O‘rnatilgan ilovalar</string>
+    <string name="commands_apps_subtitle">Istalgan ilovani «[Nomi]ni och» deb ochishingiz mumkin</string>
+    <string name="commands_guide_title">Ovozli buyruqlar katalogi</string>
+    <string name="commands_search_hint">Ilova yoki buyruq qidirish…</string>
+
+    <string name="settings_permissions_title">Ruxsatlar va tizim integratsiyasi</string>
+    <string name="settings_preferences_title">Ovoz va AI sozlamalari</string>
+    <string name="settings_language_label">Ovozni tanish tili</string>
+    <string name="settings_background_service_title">Fon rejimida uzluksiz tinglash</string>
+    <string name="settings_background_service_desc">Boshqa ilovalar ustida ham ovozli buyruqlarni eshitish uchun mikrofon xizmati</string>
+    <string name="settings_clear_history">Tarixni tozalash</string>
+
+    <string name="fg_service_channel_name">VoicePilot Ovozli Tinglash</string>
+    <string name="fg_service_notification_title">VoicePilot tinglamoqda</string>
+    <string name="fg_service_notification_text">Ovozli buyruqlar va Gemini AI uchun mikrofon faol</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "VoicePilot",
+  "description": "Ovozli boshqaruv (Voice Access) va Gemini AI yordamchisi ilovasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
