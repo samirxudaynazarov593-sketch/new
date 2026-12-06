@@ -1,7 +1,6 @@
-name: Rename Plus to Folders
+name: Android File Renamer
 
-on:
-  workflow_dispatch: {}
+on: [workflow_dispatch]
 
 permissions:
   contents: write
@@ -13,12 +12,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.RENAME_TOKEN }}
+          fetch-depth: 0
 
-      - name: Rename files and folders
+      - name: Rename Files
         shell: bash
         run: |
-          python3 <<'PY'
+          python3 - <<'PY'
           import os
+
+          count = 0
 
           for root, dirs, files in os.walk(".", topdown=False):
               for name in files + dirs:
@@ -28,16 +32,29 @@ jobs:
                   old = os.path.join(root, name)
                   new = os.path.join(root, name.replace("+", "/"))
 
-                  os.makedirs(os.path.dirname(new), exist_ok=True)
+                  if os.path.exists(new):
+                      raise Exception(f"File already exists: {new}")
 
-                  if os.path.exists(old):
-                      os.rename(old, new)
+                  os.makedirs(os.path.dirname(new), exist_ok=True)
+                  os.rename(old, new)
+
+                  print(f"OK: {old} -> {new}")
+                  count += 1
+
+          print(f"Successfully renamed: {count}")
           PY
 
-      - name: Commit changes
+      - name: Commit Changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git commit -m "Rename plus paths" || exit 0
-          git push
+
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+
+          git commit -m "Rename plus paths"
+          git push origin HEAD:main
