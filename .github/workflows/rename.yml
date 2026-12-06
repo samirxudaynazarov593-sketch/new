@@ -1,38 +1,42 @@
 name: Rename Plus to Folders
 
 on:
-  workflow_dispatch:
+workflow_dispatch:
 
 permissions:
-  contents: write
+contents: write
 
 jobs:
-  rename:
-    runs-on: ubuntu-latest
+rename:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+steps:
+  - name: Checkout
+    uses: actions/checkout@v6
 
-      - name: Rename files
-        run: |
-          python3 - <<'PY'
-          import os
+  - name: Rename files and folders
+    run: |
+      python3 - <<'PY'
+      import os
 
-          for root, dirs, files in os.walk(".", topdown=True):
-              for name in files + dirs:
-                  if "+" in name:
-                      old = os.path.join(root, name)
-                      new = os.path.join(root, name.replace("+", "/"))
-                      os.makedirs(os.path.dirname(new), exist_ok=True)
-                      if os.path.exists(old):
-                          os.rename(old, new)
-          PY
+      for root, dirs, files in os.walk(".", topdown=False):
+          for name in files + dirs:
+              if "+" not in name:
+                  continue
 
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Replace plus with folders" || echo "No changes"
-          git push
+              old = os.path.join(root, name)
+              new = os.path.join(root, name.replace("+", "/"))
+
+              os.makedirs(os.path.dirname(new), exist_ok=True)
+
+              if os.path.exists(old):
+                  os.rename(old, new)
+      PY
+
+  - name: Commit changes
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add -A
+      git commit -m "Rename plus paths" || exit 0
+      git push
